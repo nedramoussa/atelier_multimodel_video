@@ -1,12 +1,13 @@
 [project]
 name = "ate-multimodel-video"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG multimodal video"
 readme = "README.md"
 authors = [
     { name = "nedra", email = "nedramoussa123@gmail.com" }
 ]
 requires-python = ">=3.14"
+
 dependencies = [
     "av>=19.0.2",
     "chromadb>=1.5.9",
@@ -27,9 +28,14 @@ dependencies = [
     "transformers>=5.27.0",
 ]
 
-[project.scripts]
-ate-multimodel-video = "ate_multimodel_video:main"
+[tool.uv]
+package = false
 
-[build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
